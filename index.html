@@ -46,14 +46,28 @@
   <p>ระบบเลือกแหล่งฝึกงานผลัดบังคับ<br>ใช้เมล silpakorn เท่านั้น</p>
   <!-- ลิงก์นี้ให้ล็อกอินเมล silpakorn ก่อน แล้วไปที่ลิงก์ /exec หลังคำว่า continue=
        เปลี่ยนชุดทดสอบเป็นชุดจริงที่รหัสระหว่าง /s/ กับ /exec -->
-  <a href="https://accounts.google.com/AccountChooser?hd=silpakorn.edu&amp;continue=https://script.google.com/a/macros/silpakorn.edu/s/AKfycbx4DRNEbAZeX7V3Vz-Gl3LFr5iLZyr-k8rc9wB8c2HchBiTEEFUrPSss9zr2K9BaLbdYg/exec">เข้าสู่ระบบด้วยเมล silpakorn</a>
+  <a id="login" href="https://accounts.google.com/AccountChooser?hd=silpakorn.edu&amp;continue=https://script.google.com/a/macros/silpakorn.edu/s/AKfycbx4DRNEbAZeX7V3Vz-Gl3LFr5iLZyr-k8rc9wB8c2HchBiTEEFUrPSss9zr2K9BaLbdYg/exec">เข้าสู่ระบบด้วยเมล silpakorn</a>
   <p class="help"><b>ขึ้นว่าไม่สามารถเปิดไฟล์ได้</b><br>
     เกิดจากล็อกอิน Google ไว้หลายบัญชี ให้เปิดหน้านี้ในหน้าต่างไม่ระบุตัวตน (Incognito) แล้วล็อกอินใหม่</p>
   <script>
     // Google ไม่ให้ล็อกอินในเบราว์เซอร์ของ LINE พารามิเตอร์นี้ทำให้ LINE เปิดเบราว์เซอร์หลักแทน
     const isLine = / Line\//i.test(navigator.userAgent);
     const isExternal = location.search.includes('openExternalBrowser=1');
+
+    // เปิดลิงก์ซ้ำภายใน 2 นาทีแปลว่าน่าจะเข้าไม่ได้ จึงหยุดที่หน้านี้ให้อ่านวิธีแก้
+    const RETRY_TIME = 2 * 60 * 1000;
+    function isRetry() {
+      try {
+        const lastTime = Number(localStorage.getItem('sentAt'));
+        localStorage.setItem('sentAt', Date.now());
+        return Date.now() - lastTime < RETRY_TIME;
+      } catch (error) {
+        return false;
+      }
+    }
+
     if (isLine && !isExternal) location.replace('?openExternalBrowser=1');
+    else if (!isRetry()) location.replace(document.getElementById('login').href);
   </script>
 </body>
 </html>
