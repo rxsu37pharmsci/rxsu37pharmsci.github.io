@@ -3640,8 +3640,7 @@ function isAdminLogin() {
   return getUi('login.role', 's') === 'a';
 }
 
-/* notice: ข้อความเหนือปุ่ม */
-function loginForm(notice = '') {
+function loginForm() {
   const isBusy = state.loading === 'session';
   return authCard(html`
     ${art('illus-login-pharmacist', 'rx-auth__art')}
@@ -3655,7 +3654,6 @@ function loginForm(notice = '') {
       ])}
     ${isAdminLogin() ? adminLoginNote() : consentCheckbox()}
     ${state.authError ? loginError(state.authError) : ''}
-    ${notice}
     <button class="rx-google-btn" type="button" data-action="signIn" ${attrIf(isBusy, 'disabled aria-busy="true"')}>
       ${GOOGLE_LOGO}${isBusy ? 'กำลังโหลดข้อมูล' : 'Sign in with Google'}
     </button>
@@ -3749,21 +3747,20 @@ actions.acceptConsent = () => {
 /* หน้าแรกของลิงก์สั้น: แสดงหน้าเข้าสู่ระบบ แล้วพาไปล็อกอินเมล silpakorn และเข้าระบบ */
 
 const SYSTEM_URL = 'https://script.google.com/a/macros/silpakorn.edu/s/AKfycbx4DRNEbAZeX7V3Vz-Gl3LFr5iLZyr-k8rc9wB8c2HchBiTEEFUrPSss9zr2K9BaLbdYg/exec';
-const LAST_LOGIN_KEY = 'rxsu37-last-login';
-const RETURN_TIME = 10 * 60 * 1000;
+const LAST_ROLE_KEY = 'rxsu37-last-role';
 
-/* ครั้งก่อนที่กดเข้าสู่ระบบจากเครื่องนี้ { role, at } */
-function lastLogin() {
+/* บทบาทที่เลือกครั้งก่อนในเครื่องนี้ 's' หรือ 'a' */
+function lastRole() {
   try {
-    return JSON.parse(localStorage.getItem(LAST_LOGIN_KEY)) || {};
+    return localStorage.getItem(LAST_ROLE_KEY);
   } catch (error) {
-    return {};
+    return null;
   }
 }
 
-function rememberLogin(role) {
+function rememberRole(role) {
   try {
-    localStorage.setItem(LAST_LOGIN_KEY, JSON.stringify({ role, at: Date.now() }));
+    localStorage.setItem(LAST_ROLE_KEY, role);
   } catch (error) {
     console.warn('ใช้ localStorage ไม่ได้');
   }
@@ -3779,33 +3776,22 @@ function signInUrl() {
   return `https://accounts.google.com/AccountChooser?${query}`;
 }
 
-/* กลับมาหน้านี้เร็วแปลว่าน่าจะเข้าไม่ได้ */
-function returnedNotice() {
-  if (!state.ui.hasReturned) return '';
-  return alertBox(
-    'warning',
-    'เข้าระบบไม่ได้ใช่ไหม',
-    'ถ้าขึ้นว่าไม่สามารถเปิดไฟล์ได้ ให้เปิดลิงก์นี้ในหน้าต่างไม่ระบุตัวตน (Incognito) แล้วใช้เมล silpakorn บัญชีเดียว'
-  );
-}
-
-pages.login = () => loginForm(returnedNotice());
+pages.login = () => loginForm();
 
 actions.signIn = () => {
   if (!isAdminLogin() && !getUi('login.ok')) {
     askForConsent();
     return;
   }
-  rememberLogin(getUi('login.role', 's'));
+  rememberRole(getUi('login.role', 's'));
   location.href = signInUrl();
 };
 
 function showLogin() {
-  const { role, at } = lastLogin();
+  const role = lastRole();
   state.session = { contact: { label: 'LINE', value: 'Guide ประธานสาขา' } };
   state.ui['login.role'] = role || 's';
   state.ui['login.ok'] = role === 's';
-  state.ui.hasReturned = Date.now() - at < RETURN_TIME;
   render();
 }
 
