@@ -128,6 +128,11 @@
   --z-overlay: 50;
 }
 
+/*
+  จอคอม: กว้าง 900px ขึ้นไปและสูงเกิน 480px
+  โทรศัพท์จอใหญ่แนวนอนกว้างเกิน 900px แต่เตี้ย จึงใช้แบบมือถือ
+*/
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0s;
@@ -205,7 +210,7 @@ main {
   flex: 1;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   h1 {
     font-size: var(--font-size-page);
     line-height: 1.3;
@@ -287,14 +292,14 @@ main {
   height: 26px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-only-narrow,
   .rx-only-narrow-i {
     display: none !important;
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) {
   .rx-only-wide,
   .rx-only-wide-i {
     display: none !important;
@@ -505,7 +510,7 @@ main {
   gap: 12px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-sidebar {
     display: block;
     flex: none;
@@ -561,7 +566,7 @@ main {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) {
   .rx-chip ~ .rx-who .rx-avatar {
     display: none;
   }
@@ -625,7 +630,7 @@ main {
   padding-right: 120px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-banner {
     min-height: 132px;
     padding: 28px 32px;
@@ -783,6 +788,15 @@ a.rx-btn--outline:hover {
   color: #6b7a71;
   opacity: 1;
 }
+/* ช่องวันที่และเวลาของ iPhone กว้างตามตัวเอง ถ้าไม่ปรับจะล้นการ์ด */
+.rx-input:is([type='date'], [type='time']) {
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.rx-input::-webkit-date-and-time-value {
+  text-align: left;
+}
 select.rx-input {
   appearance: none;
   padding-right: 38px;
@@ -869,7 +883,7 @@ select.rx-input {
   font-weight: var(--font-weight-strong);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   /* กว้างเท่าข้อความ ยกเว้นหน้าเข้าสู่ระบบ */
   .rx-page .rx-segment {
     width: fit-content;
@@ -1280,7 +1294,7 @@ select.rx-input {
   gap: 12px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-card-grid {
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
@@ -1484,7 +1498,7 @@ select.rx-input {
   align-self: center;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-pager__range {
     margin-left: 12px;
   }
@@ -1494,7 +1508,7 @@ select.rx-input {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   /* ตารางอยู่ชิดหัวรายการมากกว่าระยะระหว่างส่วนอื่น */
   .rx-list-head + .rx-table-wrap,
   .rx-legend + div {
@@ -1502,16 +1516,16 @@ select.rx-input {
   }
 }
 
-@media (min-width: 900px) and (max-width: 1279px) {
+@media (min-width: 900px) and (min-height: 481px) and (max-width: 1279px) {
   .rx-table-wrap {
     overflow-x: auto;
   }
   .rx-table {
-    min-width: 900px;
+    min-width: 1080px;
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) {
   .rx-table-wrap {
     border: 0;
     background: none;
@@ -1606,8 +1620,13 @@ select.rx-input {
     order: -1;
     margin-right: auto;
   }
+  .rx-pager__per {
+    gap: 6px;
+  }
+  /* ช่องกรอกที่ตัวอักษรเล็กกว่า 16px ทำให้ iPhone ซูมหน้าจอเอง */
   .rx-pager__per .rx-input {
     min-height: var(--touch-min);
+    font-size: var(--font-size-body);
   }
   .rx-pager__pages {
     justify-content: center;
@@ -1696,6 +1715,7 @@ html.rx-lock {
 .rx-dialog {
   position: relative;
   width: 100%;
+  max-height: calc(100vh - 40px);
   max-height: calc(100dvh - 40px);
   display: flex;
   flex-direction: column;
@@ -1760,7 +1780,7 @@ html.rx-lock {
   line-height: 24px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-overlay {
     align-items: center;
     padding: 16px;
@@ -2030,7 +2050,7 @@ html.rx-lock {
   color: var(--pharmacy-primary);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-auth {
     position: relative;
     display: grid;
@@ -2187,7 +2207,7 @@ html.rx-lock {
   margin-bottom: 8px;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) {
   /* บนมือถือวางบนพื้นหน้าโดยไม่มีกรอบการ์ด */
   .rx-mine-slots {
     padding: 0;
@@ -2208,7 +2228,7 @@ html.rx-lock {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-hello {
     gap: 24px 48px;
   }
@@ -2345,7 +2365,7 @@ html.rx-lock {
   overflow: hidden;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   /* แถวบนเป็นเลขผลัด แถวล่างเป็นช่องของแต่ละผลัด */
   .rx-timeline {
     grid-template-rows: auto 1fr;
@@ -2418,7 +2438,7 @@ html.rx-lock {
   }
 }
 
-@media (min-width: 900px) and (max-width: 1199px) {
+@media (min-width: 900px) and (min-height: 481px) and (max-width: 1199px) {
   .rx-slot__in > b {
     font-size: var(--font-size-small);
   }
@@ -2469,6 +2489,7 @@ html.rx-lock {
 }
 .rx-select {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .rx-select__list {
@@ -2565,7 +2586,7 @@ html.rx-lock {
   overflow-y: auto;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-ranks {
     gap: 16px;
   }
@@ -2617,7 +2638,7 @@ html.rx-lock {
   }
 }
 
-@media (min-width: 900px) and (max-width: 1099px) {
+@media (min-width: 900px) and (min-height: 481px) and (max-width: 1099px) {
   .rx-select {
     grid-template-columns: minmax(0, 1fr) 270px;
   }
@@ -2834,7 +2855,7 @@ html.rx-lock {
   box-shadow: 0 0 0 4px var(--pharmacy-light);
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) {
   /* การ์ดอันดับวางบนพื้นหน้า ไม่ซ้อนในการ์ดอีกชั้น */
   .rx-mine .rx-saved {
     padding: 0;
@@ -2843,7 +2864,7 @@ html.rx-lock {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-two {
     grid-template-columns: 1fr 1fr;
   }
@@ -2907,6 +2928,7 @@ html.rx-lock {
 }
 .rx-demand__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -2939,7 +2961,7 @@ html.rx-lock {
 }
 .rx-by ol {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
   column-gap: 12px;
   max-height: 234px;
   margin: 0;
@@ -2971,6 +2993,7 @@ html.rx-lock {
 /* การสุ่ม */
 .rx-draws {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -2998,6 +3021,7 @@ html.rx-lock {
 }
 .rx-draws__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -3058,7 +3082,7 @@ html.rx-lock {
   gap: 16px 12px;
 }
 .rx-form2.is-time {
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 }
 .rx-admins {
   margin: 0;
@@ -3197,7 +3221,7 @@ html.rx-lock {
   gap: 8px;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) {
   /* ประวัติการแก้ไขใช้ปุ่มย้อนกลับแทนแบนเนอร์ */
   .rx-p-admin-log .rx-banner {
     min-height: 0;
@@ -3218,7 +3242,7 @@ html.rx-lock {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 481px) {
   .rx-panel {
     padding: 24px;
   }
@@ -3238,7 +3262,6 @@ html.rx-lock {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .rx-draws__head {
-    flex-wrap: wrap;
     gap: 4px 8px;
   }
   .rx-opts {
@@ -3288,6 +3311,131 @@ html.rx-lock {
   }
   .is-row .rx-dialog {
     max-width: 560px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 481px) and (max-width: 1199px) {
+  .rx-by {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rx-by ol {
+    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  }
+}
+
+/* ---------- มือถือจอแคบ ---------- */
+@media (max-width: 430px) {
+  .rx-form2.is-time {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rx-input:is([type='date'], [type='time']) {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .rx-filters {
+    gap: 12px 8px;
+  }
+  .rx-filters select.rx-input {
+    padding: 10px 24px 10px 8px;
+    background-position: right 4px center;
+  }
+  .rx-pager__range {
+    flex: 1 0 100%;
+  }
+  .rx-pager__btn {
+    min-width: 38px;
+  }
+}
+
+@media (max-width: 340px) {
+  .rx-hello__art {
+    display: none;
+  }
+  .rx-notice dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .rx-notice dd {
+    margin-bottom: 6px;
+  }
+  .rx-notice dd * {
+    white-space: normal;
+  }
+  .rx-table tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rx-table td:is(.is-title, .is-corner, .is-side) {
+    grid-area: auto;
+    justify-self: start;
+  }
+  .rx-table td.is-title {
+    order: -2;
+    margin-bottom: 0;
+  }
+  .rx-table td.is-corner {
+    order: -1;
+    margin-bottom: 8px;
+  }
+  .rx-form2.is-time {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- มือถือแนวนอน: ลดแถบที่ตรึงไว้ ให้เหลือที่อ่านเนื้อหา ---------- */
+@media (max-height: 480px) {
+  :root {
+    --tabbar-height: 48px;
+  }
+  .rx-topbar {
+    position: static;
+  }
+  .rx-tabbar__item {
+    flex-direction: row;
+  }
+  .rx-tabbar__item .rx-icon {
+    width: 40px;
+    padding: 4px 8px;
+  }
+  .rx-actionbar {
+    flex-direction: row;
+    align-items: center;
+    padding-block: 6px;
+  }
+  .rx-actionbar > * {
+    flex: 1;
+  }
+  .rx-actionbar .rx-btn-row.is-stacked {
+    flex-direction: row;
+  }
+  .rx-actionbar .rx-alert {
+    max-height: 30vh;
+  }
+  .rx-p-selection {
+    padding-bottom: calc(var(--tabbar-height) + 84px);
+  }
+  .rx-savebar {
+    padding-block: 6px;
+  }
+  .rx-p-admin-options {
+    padding-bottom: calc(var(--tabbar-height) + 84px);
+  }
+  /* เลื่อนทั้งหน้าต่าง เพราะความสูงไม่พอให้ตรึงหัวข้อกับปุ่ม */
+  .rx-dialog {
+    display: block;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+  }
+  .rx-dialog > * + * {
+    margin-top: 16px;
+  }
+  .rx-dialog__body {
+    overflow: visible;
+  }
+  .rx-auth__art {
+    width: 260px;
   }
 }
 </style>
