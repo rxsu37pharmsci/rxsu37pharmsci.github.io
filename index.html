@@ -291,6 +291,10 @@ main {
   width: 26px;
   height: 26px;
 }
+.rx-icon--34 {
+  width: 34px;
+  height: 34px;
+}
 
 @media (min-width: 900px) and (min-height: 481px) {
   .rx-only-narrow,
@@ -1816,6 +1820,16 @@ html.rx-lock {
 .rx-empty__art {
   width: 200px;
 }
+/* ไม่ต้องเลือกแล้ว */
+.rx-empty.is-locked {
+  border-color: var(--locked-border);
+  background: var(--locked-bg);
+  color: var(--locked-text);
+  line-height: 26px;
+}
+.rx-empty .rx-stack {
+  width: 100%;
+}
 .rx-skeleton {
   border-radius: var(--radius-sm);
   background: linear-gradient(90deg, #e9eeeb 25%, #f5f8f6 50%, #e9eeeb 75%) 0 0/200% 100%;
@@ -2168,6 +2182,11 @@ html.rx-lock {
 .rx-notice dd {
   margin: 0;
 }
+.rx-notice__note {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: var(--font-size-compact);
+}
 .rx-notice__more {
   margin-top: 8px;
   padding-top: 8px;
@@ -2444,48 +2463,153 @@ html.rx-lock {
   }
 }
 
-/* ---------- หน้าเลือกผลัด ---------- */
-.rx-ranks {
+@media (max-width: 899px), (max-height: 480px) {
+  /* การ์ดในหน้าเลือกผลัด: ป้ายสถานะอยู่ใต้เวลา ไม่แสดงชื่อแหล่งฝึก */
+  div.rx-round .rx-round__head {
+    display: contents;
+  }
+  div.rx-round .rx-round__badge {
+    order: 1;
+  }
+  div.rx-round .rx-round__detail {
+    display: none;
+  }
+  .rx-p-friends .rx-banner__art {
+    display: none;
+  }
+}
+
+/* ---------- หน้าการเลือกของเพื่อน ---------- */
+.rx-friends-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
 }
-.rx-rank .rx-chip--success,
-.rx-rankbox__head .rx-chip--success {
-  color: var(--pharmacy-primary);
-  box-shadow: inset 0 0 0 1px var(--pharmacy-primary);
-  font-weight: var(--font-weight-strong);
+.rx-friends-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
-.rx-rank {
-  min-height: 60px;
-  padding: 6px 4px;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+.rx-friends__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.rx-friends__title h2 {
+  font-size: 18px;
+  line-height: 26px;
+}
+.rx-friends__seats {
+  margin-left: 6px;
+  color: var(--text-muted);
+}
+.rx-friends {
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+.rx-friend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
   line-height: 22px;
-  text-align: center;
 }
-.rx-rank.is-current,
-.rx-rank[aria-pressed='true'] {
-  border-color: var(--pharmacy-primary);
+.rx-friend.is-me {
   background: var(--pharmacy-light);
 }
-.rx-rank__detail {
-  display: none;
+.rx-friend__name {
+  font-weight: var(--font-weight-label);
 }
-.rx-rank__state {
+.rx-friend__id {
   display: block;
   color: var(--text-muted);
   font-size: var(--font-size-small);
 }
-.rx-rank__top {
-  display: block;
+.rx-you {
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--pharmacy-primary);
+  color: #fff;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
 }
-.rx-rank__state.is-set {
+
+@media (min-width: 900px) and (min-height: 481px) {
+  .rx-friends-bar {
+    grid-template-columns: auto minmax(0, 1.9fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 16px;
+  }
+  .rx-friends-grid {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+}
+
+/* ---------- หน้าเลือกผลัด ---------- */
+.rx-rounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rx-round {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
   color: var(--pharmacy-dark);
+  line-height: 22px;
+  text-align: left;
 }
-.rx-ranks.is-single {
-  grid-template-columns: minmax(0, 1fr);
+.rx-round[aria-current='step'],
+.rx-round[aria-pressed='true'] {
+  border-color: var(--pharmacy-primary);
+  background: var(--pharmacy-light);
+}
+.rx-round:disabled {
+  background: #f3f4f6;
+  color: var(--locked-text);
+  cursor: not-allowed;
+}
+.rx-round__head {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-weight: var(--font-weight-strong);
+}
+.rx-round__time,
+.rx-round__detail {
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+}
+.rx-round__detail {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+.rx-round[aria-pressed='true'] .rx-round__detail {
+  color: inherit;
+}
+.rx-round .rx-chip--success,
+.rx-rankbox__head .rx-chip--success {
+  color: var(--pharmacy-primary);
+  box-shadow: inset 0 0 0 1px var(--pharmacy-primary);
+  font-weight: var(--font-weight-strong);
 }
 .rx-select {
   display: grid;
@@ -2587,31 +2711,16 @@ html.rx-lock {
 }
 
 @media (min-width: 900px) and (min-height: 481px) {
-  .rx-ranks {
+  .rx-rounds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
-  .rx-rank {
-    min-height: 116px;
+  .rx-round {
     padding: 14px 18px;
-    font-size: var(--font-size-compact);
     line-height: 24px;
-    text-align: left;
   }
-  .rx-rank b {
-    font-size: var(--font-size-title-sm);
-  }
-  .rx-rank__detail {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    margin-top: 4px;
-  }
-  .rx-rank__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+  .rx-round__head {
+    font-size: 18px;
   }
   /* การ์ดแหล่งฝึก 2 คอลัมน์ และสรุปอันดับ 1 คอลัมน์ กว้างเท่ากัน */
   .rx-select {
@@ -2928,7 +3037,6 @@ html.rx-lock {
 }
 .rx-demand__head {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -3081,8 +3189,18 @@ html.rx-lock {
   align-items: start;
   gap: 16px 12px;
 }
+/* เวลาเปิดและปิดของ 1 รอบ */
 .rx-form2.is-time {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.rx-form2.is-time legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-weight: var(--font-weight-strong);
 }
 .rx-admins {
   margin: 0;
@@ -3096,8 +3214,12 @@ html.rx-lock {
   justify-content: space-between;
   gap: 8px;
   min-height: 48px;
+  padding-block: 8px;
   border-bottom: 1px solid var(--border-row);
   overflow-wrap: anywhere;
+}
+.rx-admins .rx-inline {
+  flex-wrap: nowrap;
 }
 .rx-addrow {
   display: flex;
@@ -3126,7 +3248,8 @@ html.rx-lock {
   padding: 10px 8px;
 }
 /* เว้นที่ให้แถบบันทึกด้านล่าง */
-.rx-p-admin-options {
+.rx-p-admin-options,
+.rx-p-admin-access {
   padding-bottom: calc(var(--tabbar-height) + 97px);
 }
 
@@ -3253,10 +3376,7 @@ html.rx-lock {
     padding: 22px;
   }
   .rx-by {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .rx-by ol {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rx-draws {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3278,9 +3398,6 @@ html.rx-lock {
   .rx-form2 {
     grid-template-columns: 1fr 1fr;
     column-gap: 16px;
-  }
-  .rx-form2.is-time {
-    grid-template-columns: 286fr 216fr;
   }
   .rx-source__actions {
     flex-direction: row;
@@ -3306,7 +3423,8 @@ html.rx-lock {
     flex: none;
     padding: 10px 20px;
   }
-  .rx-p-admin-options {
+  .rx-p-admin-options,
+  .rx-p-admin-access {
     padding-bottom: 64px;
   }
   .is-row .rx-dialog {
@@ -3318,16 +3436,10 @@ html.rx-lock {
   .rx-by {
     grid-template-columns: minmax(0, 1fr);
   }
-  .rx-by ol {
-    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
-  }
 }
 
 /* ---------- มือถือจอแคบ ---------- */
 @media (max-width: 430px) {
-  .rx-form2.is-time {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .rx-input:is([type='date'], [type='time']) {
     padding-inline: 10px;
   }
@@ -3418,7 +3530,8 @@ html.rx-lock {
   .rx-savebar {
     padding-block: 6px;
   }
-  .rx-p-admin-options {
+  .rx-p-admin-options,
+  .rx-p-admin-access {
     padding-bottom: calc(var(--tabbar-height) + 84px);
   }
   /* เลื่อนทั้งหน้าต่าง เพราะความสูงไม่พอให้ตรึงหัวข้อกับปุ่ม */
@@ -3524,7 +3637,8 @@ const state = {
   isQueued: false, /* มีคำขอที่กำลังรอส่งใหม่ */
   clockOffset: 0, /* เวลาเซิร์ฟเวอร์ลบเวลาเครื่องผู้ใช้ */
   draft: emptyDraft(),
-  extraDraft: emptyExtraDraft(),
+  friends: {}, /* การเลือกของเพื่อน แยกตามรหัสรอบ */
+  friendsError: null,
   ui: {}, /* ค่าของช่องกรอกและตัวกรอง เช่น ui['sites.q'] */
   dialog: null,
 };
@@ -3535,12 +3649,9 @@ const dialogs = {}; /* ชื่อหน้าต่าง -> ฟังก์�
 const actions = {}; /* ค่าใน data-action -> ฟังก์ชันที่ทำงานเมื่อกด */
 const onChange = {}; /* ชื่อช่องกรอก -> ฟังก์ชันที่ทำงานเมื่อค่าเปลี่ยน */
 
+/* การเลือกของรอบปัจจุบันที่กำลังแก้ไข base คือ version ที่บันทึกไว้ตอนเริ่มแก้ */
 function emptyDraft() {
-  return { cur: 0, ranks: [[], [], []], base: 0 };
-}
-
-function emptyExtraDraft() {
-  return { ids: [], base: 0 };
+  return { round: '', ids: [], base: 0 };
 }
 
 /* ---------- สร้าง HTML ---------- */
@@ -3643,12 +3754,29 @@ function formatTimestamp(iso) {
   return `${date.getUTCDate()} ${SHORT_MONTHS[date.getUTCMonth()]} ${time}`;
 }
 
-/* 90 -> 1 ชั่วโมง 30 นาที */
-function formatMinutes(value) {
-  const total = Number(value) || 0;
-  const hours = Math.floor(total / 60);
-  const minutes = total % 60;
-  return [hours && `${hours} ชั่วโมง`, minutes && `${minutes} นาที`].filter(Boolean).join(' ');
+/* 08.30-09.30 น. */
+function formatRoundTime({ open_at: openAt, close_at: closeAt }) {
+  return `${formatTime(openAt)}-${formatTime(closeAt)} น.`;
+}
+
+/* ---------- รอบการเลือก ---------- */
+
+/* 'main-2' -> รอบที่ 2, 'extra-1' -> รอบเพิ่มเติม, 'extra-3' -> รอบเพิ่มเติม 3 */
+function roundName(roundId) {
+  const [kind, number] = roundId.split('-');
+  if (kind === 'main') return `รอบที่ ${number}`;
+  return number === '1' ? 'รอบเพิ่มเติม' : `รอบเพิ่มเติม ${number}`;
+}
+
+/* ชื่อในหัวตาราง */
+function shortRoundName(roundId) {
+  return roundName(roundId).replace('รอบเพิ่ม', 'เพิ่ม');
+}
+
+/* ตัวเลขในวงกลม */
+function roundMark(roundId) {
+  const [kind, number] = roundId.split('-');
+  return kind === 'main' ? number : '+';
 }
 
 /* ---------- เรียกเซิร์ฟเวอร์ ---------- */
@@ -3728,6 +3856,9 @@ const ERROR_TEXT = {
   NO_EMAIL: WRONG_ACCOUNT,
   WRONG_DOMAIN: WRONG_ACCOUNT,
   NOT_ADMIN: ['บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ', 'กรุณาเข้าสู่ระบบด้วยบัญชีอื่น'],
+  NO_PERMISSION: ['บัญชีนี้ไม่มีสิทธิ์ทำรายการนี้', 'กรุณาแจ้ง Master'],
+  REFRESH_LOCKED: ['เริ่มสุ่มแล้ว จึงโหลดข้อมูลจากชีตไม่ได้', 'กรุณาแจ้ง Admin หรือ Master'],
+  ROLE_LOCKED: ['', 'เปลี่ยนระดับของตัวเองหรือของผู้ดูแลหลักไม่ได้'],
   NOT_REGISTERED: ['ยังไม่ได้ยืนยันตัวตน', 'กรุณาเข้าสู่ระบบอีกครั้ง'],
 
   ID_FORMAT: ['', 'กรุณากรอกรหัสนักศึกษา 9 หลัก'],
@@ -3736,37 +3867,44 @@ const ERROR_TEXT = {
   TOO_MANY_TRIES: ['ค้นหารหัสหลายครั้งเกินไป', 'กรุณารอ 10 นาทีแล้วลองใหม่'],
   PHONE_INVALID: ['', 'กรุณากรอกเบอร์โทรศัพท์ 9 ถึง 10 หลัก'],
   CONFIRM_REQUIRED: ['', 'กรุณายืนยันข้อมูลก่อนเข้าสู่ระบบ'],
-  CONSENT_REQUIRED: ['', 'กรุณาให้ความยินยอมก่อนเข้าสู่ระบบ'],
+  CONSENT_REQUIRED: ['มีการปรับปรุงข้อความยินยอม', 'กรุณาอ่านและให้ความยินยอมก่อนบันทึก'],
 
-  NOT_OPEN: ({ times }) => [
-    'ยังไม่เปิดรับ',
-    times ? `กำหนดเปิด${formatLongDate(times.open_at)} เวลา ${formatTime(times.open_at)} น.` : '',
+  NOT_OPEN: ({ round }) => [
+    'ยังไม่ถึงเวลาเปิดรับ',
+    round ? `${roundName(round.id)} เปิดให้เลือกเวลา ${formatTime(round.open_at)} น.` : '',
   ],
-  CLOSED: ['ปิดรับการเลือกแล้ว', 'ตัวเลือกที่บันทึกไว้ยังอยู่ครบ'],
+  CLOSED: ({ round }) => [
+    `ปิดรับ${round ? roundName(round.id) : 'การเลือก'} แล้ว`,
+    'อยู่ระหว่างการสุ่ม ตรวจสอบผลได้ที่หน้าผลัดของฉัน',
+  ],
+  PAUSED: ['ปิดระบบเลือกผลัดชั่วคราว', 'ตัวเลือกที่บันทึกไว้ยังอยู่ครบ กรุณารอผู้ดูแลเปิดระบบอีกครั้ง'],
+  CHOICES_HIDDEN: ['ยังไม่เปิดให้ดูการเลือกของเพื่อน', ''],
   EDIT_DISABLED: ['ปิดการแก้ไขตัวเลือกแล้ว', 'ตัวเลือกที่บันทึกไว้ยังอยู่ครบ'],
   NOT_ELIGIBLE: ({ forAdmin }) =>
     forAdmin
       ? ['นักศึกษาคนนี้รับการจัดสรรนี้ไม่ได้', 'มีผลัดบังคับแล้ว หรือได้รับครบ 2 ผลัดแล้ว']
       : ['คุณไม่ต้องเลือกในรอบนี้', 'คุณมีผลัดบังคับแล้ว สามารถดูแหล่งฝึกงานและสถิติได้'],
 
-  NO_RANK: ['', 'กรุณาจัดอันดับ 1'],
-  RANK_PARTIAL: ({ rank }) => [`อันดับ ${rank} ยังไม่ครบ`, 'เลือกผลัดเดี่ยวไว้ 1 ผลัด กรุณาเลือกเพิ่มอีก 1 ผลัด'],
-  RANK_GAP: ({ rank }) => [`กรุณาจัดอันดับ ${rank} ก่อน`, 'ต้องจัดเรียงจากอันดับ 1 โดยไม่เว้นอันดับ'],
+  NO_RANK: ({ round }) => [
+    `ยังไม่ได้เลือกใน${round ? roundName(round.id) : 'รอบนี้'}`,
+    'กรุณาเลือกผลัดต่อเนื่อง 1 ช่วง หรือผลัดเดี่ยว 2 ผลัด',
+  ],
+  RANK_PARTIAL: ['เลือกผลัดเดี่ยวอีก 1 ผลัด', 'เลือกบริษัทเดิมหรือผลัดที่ติดกันได้ แต่ต้องไม่ซ้ำผลัดเดิม'],
   RANK_INVALID: ['', 'กรุณาเลือกผลัดต่อเนื่อง 1 ช่วง หรือผลัดเดี่ยว 2 ผลัด'],
   EXTRA_ONE_ONLY: ['', 'ต้องการเพิ่มเพียง 1 ผลัด'],
-  SLOT_FULL: ({ forAdmin, slot, rank }) => {
+  SLOT_FULL: ({ forAdmin, slot }) => {
     if (forAdmin) return ['จัดสรรจนเต็มแล้ว', 'กรุณาเลือกแหล่งฝึกอื่น'];
     const name = slot ? `${slot.site_name} ผลัด ${rangeText(slot)} ` : '';
-    return ['จัดสรรจนเต็มแล้ว', `${name}กรุณาเลือกแหล่งฝึกอื่นในอันดับ ${rank}`];
+    return ['จัดสรรจนเต็มแล้ว', `${name}กรุณาเลือกแหล่งฝึกอื่นในรอบนี้`];
   },
   ROTATION_CLASH: ({ forAdmin }) =>
     forAdmin
       ? ['ผลัดซ้อนกับที่ได้รับแล้ว', 'กรุณาเลือกแหล่งฝึกในผลัดอื่น']
       : ['ผลัดที่เลือกได้มีการเปลี่ยนแปลง', 'คุณได้รับการจัดสรรผลัดนี้แล้ว กรุณาโหลดรายการและเลือกใหม่'],
-  OUT_OF_WINDOW: ({ forAdmin, me, rank }) => {
+  OUT_OF_WINDOW: ({ forAdmin, me }) => {
     if (forAdmin) return ['อยู่นอกช่วงผลัดของนักศึกษา', 'กรุณาเลือกแหล่งฝึกในผลัดอื่น'];
     const range = me ? `คุณฝึกผลัด ${me.rot_first}-${me.rot_last} ` : '';
-    return ['แหล่งฝึกนี้อยู่นอกช่วงผลัดของคุณ', `${range}กรุณาเลือกแหล่งฝึกอื่นในอันดับ ${rank}`];
+    return ['แหล่งฝึกนี้อยู่นอกช่วงผลัดของคุณ', `${range}กรุณาเลือกแหล่งฝึกอื่นในรอบนี้`];
   },
   VERSION_CONFLICT: ['มีการบันทึกจากอุปกรณ์อื่น', 'กรุณาโหลดรายการล่าสุดก่อนแก้ไข'],
 
@@ -3786,13 +3924,9 @@ const ERROR_TEXT = {
   ],
   SOURCE_EMPTY: [SHEET_UNREADABLE, 'ไม่พบรายชื่อนักศึกษาหรือแหล่งฝึกในไฟล์ ข้อมูลเดิมไม่ถูกเปลี่ยน'],
 
-  ALREADY_DRAWN: ['มีการสุ่มไปแล้ว', 'กรุณารีเฟรชข้อมูล'],
-  NOT_CLOSED: ['ยังไม่ปิดรับ', 'กรุณากดปิดรับก่อนเริ่มสุ่ม'],
-  DRAW_ORDER: ['', 'เริ่มได้เมื่อสุ่มอันดับก่อนหน้าเสร็จสิ้น'],
-  DRAW_TOO_SOON: ({ details }) => [
-    'ยังไม่ถึงเวลาสุ่มอันดับถัดไป',
-    `เริ่มได้ตั้งแต่ ${formatTime(details.at)} น. เพื่อให้ผู้ที่ได้ 1 ผลัดมีเวลาเลือก`,
-  ],
+  ALREADY_DRAWN: ['สุ่มรอบนี้แล้ว', 'กรุณารีเฟรชข้อมูล'],
+  NOT_CLOSED: ['ยังไม่ปิดรับ', 'เริ่มสุ่มได้หลังเวลาปิดรับ'],
+  DRAW_ORDER: ['ยังไม่ถึงรอบ', 'เริ่มได้เมื่อสุ่มรอบก่อนหน้าเสร็จสิ้น'],
   CONFLICTS_PENDING: ({ details }) => [
     `ผลในระบบไม่ตรงกับ Google Sheets ${details.count} คน`,
     'กรุณาตรวจสอบรายการด้านบนก่อนเริ่มสุ่ม',
@@ -3802,14 +3936,10 @@ const ERROR_TEXT = {
   ALREADY_ALLOCATED: ['ได้รับการจัดสรรแล้ว ปิดสิทธิ์ไม่ได้', ''],
   NOTE_REQUIRED: ['', 'กรุณาระบุรายละเอียด'],
 
-  TIME_ORDER: ['', 'เวลาปิดรับต้องอยู่หลังเวลาเปิดรับ และเวลาสุ่มต้องไม่ก่อนเวลาปิดรับ'],
+  TIME_ORDER: ['เวลาไม่ถูกต้อง', 'เวลาของแต่ละรอบต้องไม่ซ้อนกัน'],
   TIME_INVALID: ['', 'กรุณากรอกวันและเวลาให้ครบ'],
-  NUMBER_INVALID: ({ details }) => [
-    '',
-    `กรุณากรอกจำนวนนาทีเป็นตัวเลข ${details.key === 'draw_gap_minutes' ? '0 ถึง 60' : '1 ถึง 600'}`,
-  ],
+  NUMBER_INVALID: ['', 'กรุณากรอกจำนวนนาทีเป็นตัวเลข 1 ถึง 600'],
   EMAIL_INVALID: ['', 'กรุณากรอกอีเมลให้ถูกต้อง'],
-  MAIN_ADMIN_ONLY: ['', 'เพิ่มหรือลดผู้ดูแลได้เฉพาะผู้ดูแลหลัก'],
   DEV_ONLY: ['', 'ใช้ได้เฉพาะชุดทดสอบ'],
 };
 
@@ -3837,9 +3967,8 @@ function errorText(error, context = 'save') {
     message = message({
       details,
       forAdmin: context === 'admin',
-      rank: details.rank || error.rank || 1,
+      round: boot && (boot.rounds.find(({ id }) => id === details.round) || (boot.round.id && boot.round)),
       slot: boot && boot.byId[error.slot_id || details.slot_id],
-      times: boot && boot.times,
       me: boot && boot.me,
     });
   }
@@ -3998,6 +4127,26 @@ function isAdmin() {
   return !!(state.session && state.session.is_admin);
 }
 
+/* เซิร์ฟเวอร์ตรวจสิทธิ์ซ้ำทุกคำสั่ง ที่นี่ใช้เลือกว่าจะแสดงอะไร */
+function can(permission) {
+  return isAdmin() && state.session.permissions.includes(permission);
+}
+
+const PAGE_PERMISSIONS = {
+  'admin-selections': 'choices',
+  'admin-by-company': 'choices',
+  'admin-allocations': 'draw',
+  'admin-options': 'settings',
+  'admin-access': 'access',
+  'admin-log': 'log',
+};
+
+function canOpenPage(route) {
+  if (!pages[route]) return false;
+  if (!isAdminRoute(route)) return true;
+  return isAdmin() && (!PAGE_PERMISSIONS[route] || can(PAGE_PERMISSIONS[route]));
+}
+
 function setHash(route, replace) {
   try {
     const { history } = google.script;
@@ -4010,7 +4159,10 @@ function setHash(route, replace) {
 
 function go(target, replace = false) {
   let route = target;
-  if (!pages[route]) route = isAdmin() && !state.session.registered ? 'admin-students' : 'home';
+  if (!canOpenPage(route)) {
+    const prefersAdmin = isAdminRoute(route) || !state.session.registered;
+    route = isAdmin() && prefersAdmin ? 'admin-students' : 'home';
+  }
   if (state.route !== route) playEnterAnimation();
   setHash(route, replace);
   showRoute(route);
@@ -4039,6 +4191,7 @@ function loadRouteData() {
   if (isAuthRoute(route)) return;
   if (!isAdminRoute(route)) {
     if (!state.boot) loadBoot();
+    if (route === 'friends') loadFriends();
     return;
   }
   if (!state.admin) loadAdmin();
@@ -4065,6 +4218,11 @@ function goToFirstPage(group) {
   if (paging) paging.page = 1;
 }
 
+function scrollToList() {
+  const listTop = document.getElementById('list-top');
+  if (listTop) listTop.scrollIntoView({ block: 'start' });
+}
+
 /* 'sites.pg=2' -> ['sites.pg', '2'] */
 function splitPair(text) {
   const position = text.indexOf('=');
@@ -4082,8 +4240,7 @@ actions.changePage = (pair) => {
   const [key, page] = splitPair(pair);
   state.ui[key].page = Number(page);
   render();
-  const listTop = document.getElementById('list-top');
-  if (listTop) listTop.scrollIntoView({ block: 'start' });
+  scrollToList();
 };
 
 actions.reload = () => {
@@ -4125,7 +4282,9 @@ document.addEventListener('change', ({ target }) => {
     Object.assign(state.ui[perPage], { per: Number(target.value), page: 1 });
     render();
   } else if (bind) {
-    setUi(bind, target.type === 'checkbox' ? target.checked : target.value);
+    const value = target.type === 'checkbox' ? target.checked : target.value;
+    /* ช่องข้อความรับค่าไปแล้วตอนพิมพ์ ถ้าวาดหน้าใหม่ตอนออกจากช่อง การแตะช่องหรือปุ่มถัดไปจะหาย */
+    if (state.ui[bind] !== value) setUi(bind, value);
   }
 });
 
@@ -4262,6 +4421,24 @@ function segment(key, selected, items) {
   </div>`;
 }
 
+/*
+  การ์ดของ 1 รอบ เป็นปุ่มเมื่อมี action
+  view: { badge: [ข้อความ, สี], detail, isCurrent, action, isPressed, isDisabled }
+*/
+function roundCard(round, view) {
+  const [text, tone] = view.badge;
+  const content = html`<span class="rx-round__head">
+      <span>${roundName(round.id)}</span><span class="${view.action ? 'rx-only-wide' : 'rx-round__badge'}">${chip(text, tone)}</span>
+    </span>
+    <span class="rx-round__time">${formatRoundTime(round)}</span>
+    <span class="rx-round__detail">${view.detail}</span>`;
+  if (!view.action) {
+    return html`<div class="rx-round" ${attrIf(view.isCurrent, 'aria-current="step"')}>${content}</div>`;
+  }
+  return html`<button class="rx-round" type="button" data-action="${view.action}" data-arg="${round.id}"
+    aria-pressed="${String(!!view.isPressed)}" ${attrIf(view.isDisabled, 'disabled')}>${content}</button>`;
+}
+
 /* ---------- กล่องข้อความ ---------- */
 
 function alertBox(tone, title, text, buttons = []) {
@@ -4303,6 +4480,7 @@ function banner(title, subtitle, artName, extra) {
 
 /* ปุ่มที่อยู่ในแบนเนอร์บนจอคอม บนมือถือวางเต็มความกว้างใต้แบนเนอร์ */
 function narrowActions(buttons) {
+  if (!buttons) return '';
   return html`<div class="rx-actions rx-only-narrow">${buttons}</div>`;
 }
 
@@ -4549,11 +4727,16 @@ function contactHref(contact) {
 
 /* ---------- โครงหน้า ---------- */
 
-/* tab คือชื่อย่อในแถบล่างบนมือถือ หน้าที่ไม่มี tab อยู่ในเมนู "เพิ่มเติม" */
+/*
+  tab คือชื่อย่อในแถบล่างบนมือถือ หน้าผู้ดูแลที่ไม่มี tab อยู่ในเมนู "เพิ่มเติม"
+  ส่วนการเลือกของเพื่อนอยู่ในแท็บของหน้าสถิติ
+  spareTab ใช้เมื่อบัญชีนั้นเปิดได้ไม่กี่หน้า แถบล่างจึงมีที่ว่าง
+*/
 const STUDENT_NAV = [
   { route: 'home', label: 'หน้าแรก', icon: 'home', tab: 'หน้าแรก' },
   { route: 'sites', label: 'แหล่งฝึกงาน', icon: 'building', tab: 'แหล่งฝึก' },
   { route: 'selection', label: 'เลือกผลัด', icon: 'check-square', tab: 'เลือกผลัด' },
+  { route: 'friends', label: 'การเลือกของเพื่อน', icon: 'users' },
   { route: 'statistics', label: 'สถิติการเลือก', icon: 'bar-chart', tab: 'สถิติ' },
   { route: 'mine', label: 'ผลัดของฉัน', icon: 'calendar-check', tab: 'ของฉัน', tabIcon: 'user' },
 ];
@@ -4562,11 +4745,36 @@ const ADMIN_NAV = [
   { route: 'admin-companies', label: 'บริษัทและผลัด', icon: 'building', tab: 'บริษัท' },
   { route: 'admin-selections', label: 'การเลือก', icon: 'clipboard-list', tab: 'การเลือก' },
   { route: 'admin-allocations', label: 'การจัดสรร', icon: 'check-circle', tab: 'จัดสรร' },
-  { route: 'admin-shortage', label: 'ผู้ที่ยังไม่ครบ', icon: 'alert-triangle' },
+  { route: 'admin-shortage', label: 'ผู้ที่ยังไม่ครบ', icon: 'alert-triangle', spareTab: 'ยังไม่ครบ' },
   { route: 'admin-options', label: 'ตั้งค่าระบบ', icon: 'sliders' },
+  { route: 'admin-access', label: 'สิทธิ์ผู้ดูแล', icon: 'shield-check' },
   { route: 'admin-log', label: 'ประวัติการแก้ไข', icon: 'history' },
 ];
 const ADMIN_MORE = { route: 'admin-more', label: 'เพิ่มเติม', icon: 'menu', tab: 'เพิ่มเติม' };
+const MAX_ADMIN_TABS = 4;
+
+function adminNav() {
+  return ADMIN_NAV.filter((item) => canOpenPage(item.route));
+}
+
+function adminTabs() {
+  const items = adminNav();
+  const tabs = items.filter((item) => item.tab);
+  if (tabs.length === MAX_ADMIN_TABS) return [...tabs, ADMIN_MORE];
+  const spares = items.filter((item) => item.spareTab).map((item) => ({ ...item, tab: item.spareTab }));
+  return [...tabs, ...spares, ADMIN_MORE];
+}
+
+/* ผู้ดูแลปิดหน้าการเลือกของเพื่อนได้ */
+function showsFriends() {
+  return !state.boot || state.boot.show_choices;
+}
+
+function studentNav() {
+  return STUDENT_NAV.filter((item) => item.route !== 'friends' || showsFriends());
+}
+
+const LEVEL_NAMES = { master: 'Master', admin: 'Admin', moderator: 'Moderator' };
 
 function shell(content) {
   /* หน้า "ตามบริษัท" เป็นแท็บย่อยของหน้าการเลือก */
@@ -4599,15 +4807,15 @@ function navLinks(items, route) {
 
 function adminSidebar(route) {
   return html`<nav class="rx-nav" aria-label="ผู้ดูแลระบบ">
-      <span class="rx-nav__cap">ผู้ดูแลระบบ</span>${navLinks(ADMIN_NAV, route)}
+      <span class="rx-nav__cap">ผู้ดูแลระบบ</span>${navLinks(adminNav(), route)}
     </nav>
     <nav class="rx-nav" aria-label="มุมมองนักศึกษา">
-      <span class="rx-nav__cap">มุมมองนักศึกษา</span>${navLinks(STUDENT_NAV, route)}
+      <span class="rx-nav__cap">มุมมองนักศึกษา</span>${navLinks(studentNav(), route)}
     </nav>`;
 }
 
 function studentSidebar(route) {
-  return html`<nav class="rx-nav" aria-label="เมนูหลัก">${navLinks(STUDENT_NAV, route)}</nav>
+  return html`<nav class="rx-nav" aria-label="เมนูหลัก">${navLinks(studentNav(), route)}</nav>
     <div class="rx-help">
       ${icon('info-circle', 'rx-icon--24')}
       <b>ต้องการความช่วยเหลือ</b>
@@ -4621,7 +4829,7 @@ function topbar(route) {
   const parentRoute = inAdmin ? 'admin-students' : 'home';
   const parentLink = html`<a href="#${parentRoute}" data-go="${parentRoute}">${inAdmin ? 'ผู้ดูแลระบบ' : 'หน้าแรก'}</a>
     ${icon('chevron-right', 'rx-icon--16')}`;
-  const closesAt = inAdmin ? '' : currentDeadline();
+  const deadline = inAdmin ? '' : currentDeadline();
 
   return html`<header class="rx-topbar">
     ${brand()}
@@ -4630,10 +4838,8 @@ function topbar(route) {
     </nav>
     <div class="rx-topbar__end">
       ${state.session && state.session.env === 'dev' ? chip('ชุดทดสอบ', 'warning') : ''}
-      ${closesAt
-        ? html`<span class="rx-until">${icon('clock')}ปิดรับ ${formatShortDate(closesAt)} ${formatTime(closesAt)} น.</span>`
-        : ''}
-      <b class="rx-who">${art('avatar-placeholder', 'rx-avatar')}${inAdmin ? 'ผู้ดูแลระบบ' : byScreen(firstName(), 'นักศึกษา')}</b>
+      ${deadline ? html`<span class="rx-until">${icon('clock')}${deadline}</span>` : ''}
+      <b class="rx-who">${art('avatar-placeholder', 'rx-avatar')}${inAdmin ? LEVEL_NAMES[state.session.level] : byScreen(firstName(), 'นักศึกษา')}</b>
       <span class="rx-only-wide">${button('ออกจากระบบ', { action: 'logOut', icon: 'log-out', style: 'outline small' })}</span>
     </div>
   </header>`;
@@ -4646,14 +4852,15 @@ function firstName() {
 
 function currentDeadline() {
   if (!state.boot) return '';
-  const { phase, times } = state.boot;
-  if (phase === 'extra_open') return times.extra_close_at;
-  return phase === 'open' || phase === 'before_open' ? times.close_at : '';
+  const { round } = state.boot;
+  if (round.phase === 'finished') return 'การเลือกครบทุกรอบแล้ว';
+  return `${roundName(round.id)} ปิดรับ ${formatTime(round.close_at)} น.`;
 }
 
 function tabbar(route) {
-  const tabs = isAdminRoute(route) ? [...ADMIN_NAV.filter((item) => item.tab), ADMIN_MORE] : STUDENT_NAV;
-  const activeRoute = tabs.some((item) => item.route === route) ? route : ADMIN_MORE.route;
+  const tabs = isAdminRoute(route) ? adminTabs() : STUDENT_NAV.filter((item) => item.tab);
+  const parentTab = route === 'friends' ? 'statistics' : ADMIN_MORE.route;
+  const activeRoute = tabs.some((item) => item.route === route) ? route : parentTab;
   return html`<nav class="rx-tabbar" aria-label="เมนูหลัก">
     ${tabs.map(
       (item) => html`<a class="rx-tabbar__item" href="#${item.route}" data-go="${item.route}"
@@ -4707,6 +4914,7 @@ function loginForm() {
         ['a', 'ผู้ดูแลระบบ', 'shield-check'],
       ])}
     ${isAdminLogin() ? adminLoginNote() : consentCheckbox()}
+    ${isAdminLogin() || !needsNewConsent() || getUi('login.ok') ? '' : newConsentNote()}
     ${state.authError ? loginError(state.authError) : ''}
     <button class="rx-google-btn" type="button" data-action="signIn" ${attrIf(isBusy, 'disabled aria-busy="true"')}>
       ${GOOGLE_LOGO}${isBusy ? 'กำลังโหลดข้อมูล' : 'Sign in with Google'}
@@ -4727,6 +4935,18 @@ function loginForm() {
 function adminLoginNote() {
   return html`<p class="rx-auth__note">
     ${icon('shield-check', 'rx-icon--22')}<span>เข้าสู่ระบบได้เฉพาะบัญชีที่${nowrap('ได้รับสิทธิ์ผู้ดูแลระบบ')}</span>
+  </p>`;
+}
+
+/* ลงทะเบียนไว้แล้ว แต่ยังไม่ได้ยินยอมข้อความฉบับล่าสุด */
+function needsNewConsent() {
+  const { session } = state;
+  return !!session && session.registered && !session.consent_ok;
+}
+
+function newConsentNote() {
+  return html`<p class="rx-auth__note">
+    ${icon('info-circle', 'rx-icon--22')}<span>มีการปรับปรุงข้อความยินยอม ${nowrap('กรุณาอ่านและให้ความยินยอมอีกครั้ง')}</span>
   </p>`;
 }
 
@@ -4777,7 +4997,7 @@ const PRIVACY_TOPICS = [
   ['วัตถุประสงค์', 'ตรวจสอบสิทธิ์ เลือกและจัดสรรแหล่งฝึกงาน และติดต่อเกี่ยวกับการฝึกงาน'],
   [
     'ผู้ที่เข้าถึงข้อมูลได้',
-    'ผู้ดูแลระบบและอาจารย์ผู้รับผิดชอบเข้าถึงข้อมูลได้ทั้งหมด นักศึกษาคนอื่นเห็นเฉพาะจำนวนผู้เลือกของแต่ละแหล่งฝึก และไม่เห็นตัวเลือกของคุณ',
+    'ผู้ดูแลระบบและอาจารย์ผู้รับผิดชอบเข้าถึงข้อมูลได้ทั้งหมด เพื่อนร่วมรุ่นเห็นชื่อ รหัสนักศึกษา แหล่งฝึกที่คุณเลือกในแต่ละรอบทันทีที่บันทึก และผลการสุ่ม',
   ],
   ['ระยะเวลาการเก็บข้อมูล', 'ตามระยะเวลาที่คณะกำหนด'],
   ['สิทธิของคุณ', 'สามารถขอเข้าถึง แก้ไข ลบ หรือถอนความยินยอมได้โดยติดต่อผู้ดูแลระบบ'],
@@ -4807,7 +5027,7 @@ actions.acceptConsent = () => {
     <script>
 /* หน้าแรกของลิงก์สั้น: แสดงหน้าเข้าสู่ระบบ แล้วพาไปล็อกอินเมล silpakorn และเข้าระบบ */
 
-const SYSTEM_URL = 'https://script.google.com/a/macros/silpakorn.edu/s/AKfycbx4DRNEbAZeX7V3Vz-Gl3LFr5iLZyr-k8rc9wB8c2HchBiTEEFUrPSss9zr2K9BaLbdYg/exec';
+const SYSTEM_URL = 'https://script.google.com/a/macros/silpakorn.edu/s/AKfycbwhtB2qi3NnKrhn5wWR2XSeJv44UQNjfGUNFfZgl3mF8bKDoW-351vcCNqB3Zlgdu_UNg/exec';
 const LAST_ROLE_KEY = 'rxsu37-last-role';
 
 /* บทบาทที่เลือกครั้งก่อนในเครื่องนี้ 's' หรือ 'a' */
